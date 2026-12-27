@@ -1,0 +1,27 @@
+meta {
+  name: Payment Stats
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base-url}}/revenue/payment-stats
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+params:query {
+  period: 
+  fromDate: 
+  toDate: 
+  branchId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

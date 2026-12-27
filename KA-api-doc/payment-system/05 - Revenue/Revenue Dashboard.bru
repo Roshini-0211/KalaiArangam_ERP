@@ -1,0 +1,27 @@
+meta {
+  name: Revenue Dashboard
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base-url}}/revenue/dashboard
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+params:query {
+  period: 
+  fromDate: 
+  toDate: 
+  branchId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
