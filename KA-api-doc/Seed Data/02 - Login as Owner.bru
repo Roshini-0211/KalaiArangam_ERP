@@ -1,0 +1,38 @@
+meta {
+  name: Login as Owner
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base-url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "owner@test.com",
+    "password": "Demo@123",
+    "type": "email"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body.data) {
+    bru.setVar("ownerToken", body.data.accessToken);
+    bru.setVar("ownerRefreshToken", body.data.refreshToken);
+    bru.setVar("ownerId", body.data.user.id);
+  }
+}
+
+vars:post-response {
+  ownerToken: data.accessToken
+  ownerId: data.user.id
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

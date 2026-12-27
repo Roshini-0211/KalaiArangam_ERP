@@ -1,0 +1,251 @@
+meta {
+  name: Seed Demo Data
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base-url}}/seed/demo
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body.data) {
+    bru.setVar("tenantId", body.data.tenant.id);
+    bru.setVar("branch1Id", body.data.branches[0].id);
+    bru.setVar("branch2Id", body.data.branches[1].id);
+    bru.setVar("batch1Id", body.data.batches[0].id);
+    bru.setVar("batch2Id", body.data.batches[1].id);
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 30000
+}
+
+example {
+  name: 201
+  
+  request: {
+    url: {{base-url}}/seed/demo
+    method: POST
+    mode: json
+    body:json: {
+      {}
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      etag: W/"8fe-aetO0xjCouY6Qr5hnnGl9MwfQ90"
+      date: Thu, 02 Jul 2026 19:15:51 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+      transfer-encoding: chunked
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Success",
+          "data": {
+            "tenant": {
+              "id": "d808cd57-5fab-4563-bd91-6a5cb5e24d06",
+              "name": "Kalai Arangam"
+            },
+            "users": [
+              {
+                "email": "superadmin@test.com",
+                "role": "SUPER_ADMIN"
+              },
+              {
+                "email": "owner@test.com",
+                "role": "OWNER"
+              },
+              {
+                "email": "manager1@test.com",
+                "role": "BRANCH_MANAGER"
+              },
+              {
+                "email": "manager2@test.com",
+                "role": "BRANCH_MANAGER"
+              },
+              {
+                "email": "staff1.branch1@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff2.branch1@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff3.branch1@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff4.branch1@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff5.branch1@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff1.branch2@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff2.branch2@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff3.branch2@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff4.branch2@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "staff5.branch2@test.com",
+                "role": "STAFF"
+              },
+              {
+                "email": "student1.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student2.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student3.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student4.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student5.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student6.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student7.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student8.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student9.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student10.branch1@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student1.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student2.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student3.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student4.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student5.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student6.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student7.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student8.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student9.branch2@test.com",
+                "role": "STUDENT"
+              },
+              {
+                "email": "student10.branch2@test.com",
+                "role": "STUDENT"
+              }
+            ],
+            "branches": [
+              {
+                "id": "00b844c7-a63f-4037-b4ce-a3614ec36703",
+                "name": "North Coimbatore"
+              },
+              {
+                "id": "cd957664-4193-4e72-abd0-38f25e575d99",
+                "name": "South Coimbatore"
+              }
+            ],
+            "batches": [
+              {
+                "id": "8487a8ec-5356-4bc0-9289-f908685604a8",
+                "name": "Batch A"
+              },
+              {
+                "id": "07c32c4e-45a1-4322-9d9d-178bde475f0e",
+                "name": "Batch B"
+              }
+            ],
+            "schedules": 6
+          },
+          "timestamp": "2026-07-02T19:15:51.158Z"
+        }
+      '''
+    }
+  }
+}
