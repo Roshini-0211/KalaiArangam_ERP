@@ -1,0 +1,23 @@
+meta {
+  name: Course - Restore
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base-url}}/training/courses/{{courseId}}/restore
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  courseId: {{courseId}}
+}
+
+settings {
+  encodeUrl: true
+}
