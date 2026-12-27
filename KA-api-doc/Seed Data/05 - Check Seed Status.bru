@@ -1,0 +1,15 @@
+meta {
+  name: Check Seed Status
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base-url}}/seed/status
+  auth: none
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
