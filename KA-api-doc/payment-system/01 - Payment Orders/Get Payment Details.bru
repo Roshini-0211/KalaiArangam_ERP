@@ -1,0 +1,24 @@
+meta {
+  name: Get Payment Details
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base-url}}/billing/payments/{{paymentOrderId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+vars:pre-request {
+  paymentOrderId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
