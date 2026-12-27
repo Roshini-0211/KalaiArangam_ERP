@@ -1,0 +1,27 @@
+meta {
+  name: Setup Razorpay Subscription
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base-url}}/subscriptions/razorpay-setup
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "planId": "{{planId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

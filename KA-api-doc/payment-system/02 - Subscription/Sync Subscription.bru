@@ -1,0 +1,20 @@
+meta {
+  name: Sync Subscription
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base-url}}/subscriptions/sync
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
