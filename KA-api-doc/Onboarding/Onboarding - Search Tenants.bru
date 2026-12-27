@@ -1,0 +1,161 @@
+meta {
+  name: Search Tenants
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base-url}}/onboarding/tenants/search
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+  }
+  
+}
+
+script:post-response {
+  const body = res.body;
+  const tenants = body?.data || [];
+  
+  // Pick the first ACTIVE tenant, or fallback to the first tenant
+  const activeTenant = tenants.find(t => t.status === 'ACTIVE') || tenants[0];
+  
+  if (activeTenant) {
+    bru.setVar("tenantId", activeTenant.id);
+    console.log("Saved tenantId:", activeTenant.id, "(" + activeTenant.name + ")");
+    
+    if (activeTenant.branches && activeTenant.branches.length > 0) {
+      bru.setVar("branchId", activeTenant.branches[0].id);
+      console.log("Saved branchId:", activeTenant.branches[0].id, "(" + activeTenant.branches[0].name + ")");
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Tenants List
+  
+  request: {
+    url: {{base-url}}/onboarding/tenants/search
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer {{accessToken}}
+    }
+  
+    body:json: {
+      {
+      }
+      
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 961
+      etag: W/"3c1-t1jxlYk10tbxZGxWZpSYlGpL00o"
+      date: Thu, 09 Jul 2026 05:20:50 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Tenants found",
+          "data": [
+            {
+              "id": "512c71f8-2e16-45fc-aa90-cfe7240603ff",
+              "name": "kalaiarangam",
+              "slug": "kalaiarangam",
+              "industry": "TRAINING",
+              "status": "TRIAL",
+              "logoUrl": null,
+              "branches": [
+                {
+                  "id": "e9b3abfc-665e-44d8-9e30-211c9b36ed0a",
+                  "name": "chennai br",
+                  "city": null,
+                  "state": null
+                }
+              ]
+            },
+            {
+              "id": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+              "name": "Kalai Arangam",
+              "slug": "kalai-arangam",
+              "industry": "TRAINING",
+              "status": "ACTIVE",
+              "logoUrl": null,
+              "branches": [
+                {
+                  "id": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+                  "name": "North Coimbatore",
+                  "city": "Coimbatore",
+                  "state": "Tamil Nadu"
+                },
+                {
+                  "id": "d1edcee4-1453-4df9-8176-003c6a424ea7",
+                  "name": "South Coimbatore",
+                  "city": "Coimbatore",
+                  "state": "Tamil Nadu"
+                }
+              ]
+            },
+            {
+              "id": "65b37fa0-0024-48c9-8415-326363e38ff9",
+              "name": "Others",
+              "slug": "others",
+              "industry": "EVENT",
+              "status": "TRIAL",
+              "logoUrl": null,
+              "branches": [
+                {
+                  "id": "38215dd5-7d67-41e8-afe8-7dc1e5a5dab7",
+                  "name": "djjzjztj",
+                  "city": null,
+                  "state": null
+                }
+              ]
+            }
+          ],
+          "timestamp": "2026-07-09T05:20:50.744Z"
+        }
+      '''
+    }
+  }
+}
