@@ -1,0 +1,32 @@
+meta {
+  name: List Payments
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base-url}}/billing/payments
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+params:query {
+  page: 1
+  limit: 20
+  status: 
+  paymentType: 
+  branchId: 
+  studentId: 
+  fromDate: 
+  toDate: 
+  search: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

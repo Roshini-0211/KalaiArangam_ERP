@@ -1,0 +1,16 @@
+meta {
+  name: Get Razorpay Key
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base-url}}/billing/key
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
