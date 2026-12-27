@@ -1,0 +1,93 @@
+meta {
+  name: Duplicate Fee Plan
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base-url}}/fee-plans/{{feePlanId}}/duplicate?Authorizatiion=Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNGZiN2IxNS0zNTAzLTQ0ZjctOGFmMC03NDlmMWI4OTFmYWYiLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjY0Mzg5N30.2eaXHTQHVmSQ81u-PSNSScnNHuqbXshBuaRG-BrFcJI
+  body: none
+  auth: inherit
+}
+
+params:query {
+  Authorizatiion: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNGZiN2IxNS0zNTAzLTQ0ZjctOGFmMC03NDlmMWI4OTFmYWYiLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjY0Mzg5N30.2eaXHTQHVmSQ81u-PSNSScnNHuqbXshBuaRG-BrFcJI
+}
+
+vars:pre-request {
+  feePlanId: 02a3c656-d30d-4492-9906-e23ec8ccb7aa
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: dup
+  
+  request: {
+    url: {{base-url}}/fee-plans/{{feePlanId}}/duplicate?Authorizatiion=Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNGZiN2IxNS0zNTAzLTQ0ZjctOGFmMC03NDlmMWI4OTFmYWYiLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjY0Mzg5N30.2eaXHTQHVmSQ81u-PSNSScnNHuqbXshBuaRG-BrFcJI
+    method: POST
+    mode: none
+    params:query: {
+      Authorizatiion: Bearer  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNGZiN2IxNS0zNTAzLTQ0ZjctOGFmMC03NDlmMWI4OTFmYWYiLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjY0Mzg5N30.2eaXHTQHVmSQ81u-PSNSScnNHuqbXshBuaRG-BrFcJI
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 417
+      etag: W/"1a1-IliM9oDIDujQyWIehHMbxmDqYiM"
+      date: Fri, 03 Jul 2026 18:10:32 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Success",
+          "data": {
+            "id": "813e67b2-ded1-46ca-9c7f-4bf8c826d521",
+            "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+            "courseId": null,
+            "name": "Java Advanced Copy",
+            "feeType": "YEARLY",
+            "totalAmount": "30000",
+            "currency": "INR",
+            "installments": 1,
+            "durationMonths": 12,
+            "isActive": true,
+            "createdAt": "2026-07-03T18:10:32.441Z",
+            "updatedAt": "2026-07-03T18:10:32.441Z"
+          },
+          "timestamp": "2026-07-03T18:10:32.564Z"
+        }
+      '''
+    }
+  }
+}

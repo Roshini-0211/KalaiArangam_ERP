@@ -1,0 +1,179 @@
+meta {
+  name: Create Fee Plan
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:4000/api/v1/fee-plans
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM0ZmI3YjE1LTM1MDMtNDRmNy04YWYwLTc0OWYxYjg5MWZhZiIsInRlbmFudElkIjoiMDRlN2FlZmMtYzI2Ni00NjEzLTlhYzYtNjlhNmU1NGZhOWIyIiwiYnJhbmNoSWQiOm51bGwsImVtYWlsIjoic2l2YWJhbGFudjIwMDVAZ21haWwuY29tIiwibmFtZSI6IkRlbW8iLCJyb2xlIjoiT1dORVIiLCJlbWFpbFZlcmlmaWVkIjp0cnVlLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjAzOTk5N30.LqVeVDSPeIr0lcnv0YqYRDvKnnjAtjHoJ9CYk6nAG-k
+}
+
+body:json {
+  {
+    "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+    "name": "Java Full Stack",
+    "feeType": "MONTHLY",
+    "totalAmount": 25000,
+    "currency": "INR",
+    "installments": 2,
+    "durationMonths": 6
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: example
+  
+  request: {
+    url: http://localhost:4000/api/v1/fee-plans
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM0ZmI3YjE1LTM1MDMtNDRmNy04YWYwLTc0OWYxYjg5MWZhZiIsInRlbmFudElkIjoiMDRlN2FlZmMtYzI2Ni00NjEzLTlhYzYtNjlhNmU1NGZhOWIyIiwiYnJhbmNoSWQiOm51bGwsImVtYWlsIjoic2l2YWJhbGFudjIwMDVAZ21haWwuY29tIiwibmFtZSI6IkRlbW8iLCJyb2xlIjoiT1dORVIiLCJlbWFpbFZlcmlmaWVkIjp0cnVlLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjAzOTk5N30.LqVeVDSPeIr0lcnv0YqYRDvKnnjAtjHoJ9CYk6nAG-k
+    }
+  
+    body:json: {
+      {
+        "type": "email",
+        "email": "sivabalanv2005@gmail.com",
+        "password": "Demo@123",
+        "rememberMe": true
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 98
+      etag: W/"62-f3mXr+CHPdxA//MXR2BciKh/LqI"
+      date: Thu, 02 Jul 2026 15:39:18 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 401
+      text: Unauthorized
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 401,
+          "message": "Unauthorized",
+          "data": null,
+          "timestamp": "2026-07-02T15:39:18.963Z"
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: example (1)
+  description: running
+  
+  request: {
+    url: http://localhost:4000/api/v1/fee-plans
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjM0ZmI3YjE1LTM1MDMtNDRmNy04YWYwLTc0OWYxYjg5MWZhZiIsInRlbmFudElkIjoiMDRlN2FlZmMtYzI2Ni00NjEzLTlhYzYtNjlhNmU1NGZhOWIyIiwiYnJhbmNoSWQiOm51bGwsImVtYWlsIjoic2l2YWJhbGFudjIwMDVAZ21haWwuY29tIiwibmFtZSI6IkRlbW8iLCJyb2xlIjoiT1dORVIiLCJlbWFpbFZlcmlmaWVkIjp0cnVlLCJpYXQiOjE3ODIwMzkwOTcsImV4cCI6MTc4MjAzOTk5N30.LqVeVDSPeIr0lcnv0YqYRDvKnnjAtjHoJ9CYk6nAG-k
+    }
+  
+    body:json: {
+      {
+        "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+        "name": "Java Full Stack",
+        "feeType": "MONTHLY",
+        "totalAmount": 25000,
+        "currency": "INR",
+        "installments": 2,
+        "durationMonths": 6
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 414
+      etag: W/"19e-6b+jT2R9SDiGswopo6i2IRB+4BU"
+      date: Fri, 03 Jul 2026 17:41:54 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Success",
+          "data": {
+            "id": "02a3c656-d30d-4492-9906-e23ec8ccb7aa",
+            "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+            "courseId": null,
+            "name": "Java Full Stack",
+            "feeType": "MONTHLY",
+            "totalAmount": "25000",
+            "currency": "INR",
+            "installments": 2,
+            "durationMonths": 6,
+            "isActive": true,
+            "createdAt": "2026-07-03T17:41:52.927Z",
+            "updatedAt": "2026-07-03T17:41:52.927Z"
+          },
+          "timestamp": "2026-07-03T17:41:54.945Z"
+        }
+      '''
+    }
+  }
+}
