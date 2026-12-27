@@ -1,0 +1,42 @@
+meta {
+  name: Student Import
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base-url}}/bulk/students/import
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "students": [
+      {
+        "name": "Ravi",
+        "phone": "9788583045",
+        "email": "student1.branch1@test.com",
+        "parentName": "Krishnan",
+        "parentPhone": "8825474846",
+        "address": "217,srinagar,saravanampatti",
+        "city": "Coimbatore",
+        "state": "TamilNadu",
+        "pincode": "638183",
+        "gender": "MALE",
+        "medicalNotes": "None"
+      }
+    ],
+    "batchId": "db657bc3-03b6-4f22-9fe7-ab94ef0762a2"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
