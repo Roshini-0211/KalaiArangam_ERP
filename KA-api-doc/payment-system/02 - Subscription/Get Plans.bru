@@ -1,0 +1,20 @@
+meta {
+  name: Get Plans
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base-url}}/subscriptions/plans
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
