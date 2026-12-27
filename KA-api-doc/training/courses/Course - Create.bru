@@ -1,0 +1,40 @@
+meta {
+  name: Course - Create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base-url}}/training/courses
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Summer Dance Camp",
+    "type": "SHORT_TERM",
+    "description": "An intensive summer camp for young dancers",
+    "startDate": "2026-06-01",
+    "endDate": "2026-06-30",
+    "fee": 5000
+  }
+}
+
+script:post-response {
+  const id = res.getBody().data.id;
+  bru.setVar("courseId", id);
+}
+
+vars:pre-request {
+  courseId: {{courseId}}
+}
+
+settings {
+  encodeUrl: true
+}
