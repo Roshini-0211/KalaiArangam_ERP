@@ -1,0 +1,31 @@
+meta {
+  name: Update Tenant
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{base-url}}/training/tenant
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "kalai arangam Academy",
+    "phone": "9788583045",
+    "email": "kkavin0661@gmail.com",
+    "website": "https://zyxcademy.com",
+    "logoUrl": "https://zyxacademy.com/logo.png",
+    "industry": "TRAINING"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
