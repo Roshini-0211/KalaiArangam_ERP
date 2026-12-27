@@ -1,0 +1,23 @@
+meta {
+  name: Course - Archive
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base-url}}/training/courses/{{courseId}}/archive
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  courseId: {{courseId}}
+}
+
+settings {
+  encodeUrl: true
+}
