@@ -1,0 +1,130 @@
+meta {
+  name: Create Invoice
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base-url}}/invoices
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImUwZDBlMWM0LTg4NzgtNDViMi1iODQ4LWJmMjg4YjlkYWYxMyIsInRlbmFudElkIjoiIiwiYnJhbmNoSWQiOm51bGwsImVtYWlsIjoiaGFwc2liYXllYXN1ZGFzc0BnbWFpbC5jb20iLCJuYW1lIjoiSGFwc2liYSIsInJvbGUiOiJTVEFGRiIsInN0YXR1cyI6IkFDVElWRSIsImVtYWlsVmVyaWZpZWQiOnRydWUsInRlbmFudE5hbWUiOm51bGwsInRlbmFudExvZ29VcmwiOm51bGwsImlhdCI6MTc4MzEwNzA5MywiZXhwIjoxNzgzMTA3OTkzfQ.7p3-qx1xtGjg31D2g7vaSe93AW3izR1yhLMlFqdUU-c
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+    "branchId": "6b50f86d-6a54-4ca7-909a-28d3e16835d7",
+    "invoiceNumber": "INV-001",
+    "description": "Java Course Fee",
+    "subtotal": 25000,
+    "discount": 1000,
+    "tax": 500,
+    "totalAmount": 24500,
+    "currency": "INR",
+    "dueDate": "2026-08-15T00:00:00.000Z",
+    "notes": "First Installment"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: create inv
+  
+  request: {
+    url: {{base-url}}/invoices
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImUwZDBlMWM0LTg4NzgtNDViMi1iODQ4LWJmMjg4YjlkYWYxMyIsInRlbmFudElkIjoiIiwiYnJhbmNoSWQiOm51bGwsImVtYWlsIjoiaGFwc2liYXllYXN1ZGFzc0BnbWFpbC5jb20iLCJuYW1lIjoiSGFwc2liYSIsInJvbGUiOiJTVEFGRiIsInN0YXR1cyI6IkFDVElWRSIsImVtYWlsVmVyaWZpZWQiOnRydWUsInRlbmFudE5hbWUiOm51bGwsInRlbmFudExvZ29VcmwiOm51bGwsImlhdCI6MTc4MzEwNzA5MywiZXhwIjoxNzgzMTA3OTkzfQ.7p3-qx1xtGjg31D2g7vaSe93AW3izR1yhLMlFqdUU-c
+      Content-Type: application/json
+    }
+  
+    body:json: {
+      {
+        "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+        "branchId": "6b50f86d-6a54-4ca7-909a-28d3e16835d7",
+        "invoiceNumber": "INV-001",
+        "description": "Java Course Fee",
+        "subtotal": 25000,
+        "discount": 1000,
+        "tax": 500,
+        "totalAmount": 24500,
+        "currency": "INR",
+        "dueDate": "2026-08-15T00:00:00.000Z",
+        "notes": "First Installment"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 627
+      etag: W/"273-KAAv+x+H0Yuqhdg/xIfx8apidYM"
+      date: Fri, 03 Jul 2026 19:40:52 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Success",
+          "data": {
+            "id": "de918e8f-e25e-42a2-bb2f-9d3635af21d3",
+            "tenantId": "9d56f058-a0ba-4280-aca9-92d67dc07925",
+            "branchId": "6b50f86d-6a54-4ca7-909a-28d3e16835d7",
+            "studentId": null,
+            "invoiceNumber": "INV-001",
+            "description": "Java Course Fee",
+            "subtotal": "25000",
+            "discount": "1000",
+            "tax": "500",
+            "totalAmount": "24500",
+            "paidAmount": "0",
+            "currency": "INR",
+            "status": "DRAFT",
+            "issueDate": "2026-07-03T00:00:00.000Z",
+            "dueDate": "2026-08-15T00:00:00.000Z",
+            "paidAt": null,
+            "notes": "First Installment",
+            "createdAt": "2026-07-03T19:40:50.631Z",
+            "updatedAt": "2026-07-03T19:40:50.631Z"
+          },
+          "timestamp": "2026-07-03T19:40:52.442Z"
+        }
+      '''
+    }
+  }
+}

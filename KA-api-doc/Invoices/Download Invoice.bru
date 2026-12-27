@@ -1,0 +1,20 @@
+meta {
+  name: Download Invoice
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base-url}}/invoices/{{invoiceId}}/download
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  invoiceId: de918e8f-e25e-42a2-bb2f-9d3635af21d3
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
