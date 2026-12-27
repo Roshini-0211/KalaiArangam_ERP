@@ -1,0 +1,30 @@
+meta {
+  name: Verify Payment
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base-url}}/billing/payments/verify
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "razorpayPaymentId": "pay_xxxxxxxxxxxx",
+    "razorpayOrderId": "order_xxxxxxxxxxxx",
+    "razorpaySignature": "signature_xxxxxxxxxxxx",
+    "paymentOrderId": "{{paymentOrderId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
