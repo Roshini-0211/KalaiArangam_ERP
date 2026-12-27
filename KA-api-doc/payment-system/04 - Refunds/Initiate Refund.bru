@@ -1,0 +1,30 @@
+meta {
+  name: Initiate Refund
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base-url}}/billing/payments/refund
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "paymentOrderId": "{{paymentOrderId}}",
+    "amountPaise": 50000,
+    "reason": "Customer requested cancellation",
+    "speed": "normal"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
