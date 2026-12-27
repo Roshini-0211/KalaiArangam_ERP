@@ -1,0 +1,24 @@
+meta {
+  name: Get Invoice
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base-url}}/invoices/{{invoiceId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+vars:pre-request {
+  invoiceId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

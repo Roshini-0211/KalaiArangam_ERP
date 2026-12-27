@@ -1,0 +1,24 @@
+meta {
+  name: Get Invoice Balance
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base-url}}/invoices/{{invoiceId}}/balance
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+vars:pre-request {
+  invoiceId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
