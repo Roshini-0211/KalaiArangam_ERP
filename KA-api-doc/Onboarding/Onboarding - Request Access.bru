@@ -1,0 +1,112 @@
+meta {
+  name: Request Access
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base-url}}/onboarding/request-access
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "tenantId": "{{tenantId}}",
+    "preferredBranchId": "{{branchId}}",
+    "notes": "I would like to join as a Branch Manager",
+    "skills": ["Management", "Operations"],
+    "specialization": "Branch Operations"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Student Requested
+  
+  request: {
+    url: {{base-url}}/onboarding/request-access
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer {{accessToken}}
+    }
+  
+    body:json: {
+      {
+        "tenantId": "{{tenantId}}",
+        "preferredBranchId": "{{branchId}}",
+        "notes": "I would like to join as a Branch Manager",
+        "skills": ["Management", "Operations"],
+        "specialization": "Branch Operations"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 1007
+      etag: W/"3ef-AkxXL1v7CQ70gGOBWlUaquwO5Rk"
+      date: Thu, 09 Jul 2026 05:25:33 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Access request submitted. Waiting for approval.",
+          "data": {
+            "status": "PENDING",
+            "tokens": {
+              "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjAxMmM2N2IwLWUyM2MtNDZhYi1hZDVjLWQ2MDJjNDc1YTQwNSIsInRlbmFudElkIjoiIiwiYnJhbmNoSWQiOm51bGwsImVtYWlsIjoiYWxleC5kZXZAdGVzdC5jb20iLCJuYW1lIjoiRGV2ZWxvcGVyIiwicm9sZSI6Ik9XTkVSIiwic3RhdHVzIjoiQUNDRVNTX1JFUVVFU1RFRCIsImVtYWlsVmVyaWZpZWQiOnRydWUsImlhdCI6MTc4MzU3NDczMywiZXhwIjoxNzgzNTc1NjMzfQ.3nQEB1LTXM5TtVfAoYTrOSfOa7L1TEnZmHkaoINxUaw",
+              "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTJjNjdiMC1lMjNjLTQ2YWItYWQ1Yy1kNjAyYzQ3NWE0MDUiLCJqdGkiOiIxMjUzNGM5NTY2MTU1NGY2M2IzMmRmNjU1ZWMzMzgzMyIsImlhdCI6MTc4MzU3NDczMywiZXhwIjoxNzg0MTc5NTMzfQ.NiBwkKXz-p_QZm7NscwrluCR-H-Y2_XcZZGxwiA3dRE"
+            },
+            "user": {
+              "id": "012c67b0-e23c-46ab-ad5c-d602c475a405",
+              "tenantId": "",
+              "branchId": null,
+              "email": "alex.dev@test.com",
+              "name": "Developer",
+              "role": "OWNER",
+              "status": "ACCESS_REQUESTED",
+              "emailVerified": true
+            }
+          },
+          "timestamp": "2026-07-09T05:25:33.773Z"
+        }
+      '''
+    }
+  }
+}
