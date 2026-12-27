@@ -1,0 +1,31 @@
+meta {
+  name: Cancel Subscription
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base-url}}/subscriptions/{{subscriptionId}}/cancel
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "reason": "Switching to a different plan"
+  }
+}
+
+vars:pre-request {
+  subscriptionId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
