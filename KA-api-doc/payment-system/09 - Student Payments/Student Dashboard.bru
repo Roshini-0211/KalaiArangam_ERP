@@ -1,0 +1,24 @@
+meta {
+  name: Student Dashboard
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base-url}}/billing/payments/summary
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+params:query {
+  studentId: {{studentId}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
