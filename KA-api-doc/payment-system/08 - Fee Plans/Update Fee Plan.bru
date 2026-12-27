@@ -1,0 +1,37 @@
+meta {
+  name: Update Fee Plan
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base-url}}/fee-plans/{{feePlanId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Java Full Stack - Updated",
+    "feeType": "YEARLY",
+    "totalAmount": 120000,
+    "currency": "INR",
+    "installments": 4,
+    "durationMonths": 12,
+    "description": "Annual fee plan"
+  }
+}
+
+vars:pre-request {
+  feePlanId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
