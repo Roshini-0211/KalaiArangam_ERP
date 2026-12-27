@@ -1,0 +1,46 @@
+meta {
+  name: Create Invoice
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base-url}}/invoices
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "studentId": "{{studentId}}",
+    "branchId": "{{branchId}}",
+    "description": "Course fee for Java Full Stack",
+    "items": [
+      {
+        "description": "Tuition Fee",
+        "quantity": 1,
+        "price": 25000
+      },
+      {
+        "description": "Lab Fee",
+        "quantity": 1,
+        "price": 2000
+      }
+    ],
+    "discount": 1000,
+    "taxPercent": 18,
+    "dueDate": "2026-08-15T00:00:00.000Z",
+    "installments": 2,
+    "notes": "First installment due immediately"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
