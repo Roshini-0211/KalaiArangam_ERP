@@ -1,0 +1,37 @@
+meta {
+  name: Login as Branch Manager 1
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base-url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "manager1@test.com",
+    "password": "Demo@123",
+    "type": "email"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body.data) {
+    bru.setVar("managerToken", body.data.accessToken);
+    bru.setVar("manager1Id", body.data.user.id);
+  }
+}
+
+vars:post-response {
+  managerToken: data.accessToken
+  manager1Id: data.user.id
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Login as Student 1
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base-url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "student1.branch1@test.com",
+    "password": "Demo@123",
+    "type": "email"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (body.data) {
+    bru.setVar("studentToken", body.data.accessToken);
+    bru.setVar("student1Id", body.data.user.id);
+  }
+}
+
+vars:post-response {
+  studentToken: data.accessToken
+  student1Id: data.user.id
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
