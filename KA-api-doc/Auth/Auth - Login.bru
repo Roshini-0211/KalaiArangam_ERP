@@ -1,0 +1,38 @@
+meta {
+  name: Auth - Login
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base-url}}/auth/login
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "type": "email",
+    "email": "sivabalanv2005@gmail.com",
+    "password": "Demo@123",
+    "rememberMe": true
+  }
+}
+
+script:post {
+  const body = res.body;
+  const accessToken = body?.accessToken || body?.data?.accessToken;
+  const refreshToken = body?.refreshToken || body?.data?.refreshToken;
+  
+  if (accessToken) {
+    bru.setVar('accessToken', accessToken);
+    bru.setVar('authToken', accessToken);
+  }
+  if (refreshToken) {
+    bru.setVar('refreshToken', refreshToken);
+  }
+}
