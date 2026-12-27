@@ -1,0 +1,24 @@
+meta {
+  name: Pause Subscription
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base-url}}/subscriptions/{{subscriptionId}}/pause
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+vars:pre-request {
+  subscriptionId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

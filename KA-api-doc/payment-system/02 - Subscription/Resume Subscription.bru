@@ -1,0 +1,24 @@
+meta {
+  name: Resume Subscription
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base-url}}/subscriptions/{{subscriptionId}}/resume
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+vars:pre-request {
+  subscriptionId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
