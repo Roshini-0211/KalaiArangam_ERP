@@ -1,0 +1,38 @@
+meta {
+  name: Course - Create Long Term
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base-url}}/training/courses
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Bharatanatyam Advanced",
+    "type": "LONG_TERM",
+    "description": "Advanced Bharatanatyam training program",
+    "fee": 15000
+  }
+}
+
+script:post-response {
+  const id = res.getBody().data.id;
+  bru.setVar("courseId", id);
+}
+
+vars:pre-request {
+  courseId: {{courseId}}
+}
+
+settings {
+  encodeUrl: true
+}
