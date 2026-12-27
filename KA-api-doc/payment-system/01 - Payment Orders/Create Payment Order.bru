@@ -1,0 +1,32 @@
+meta {
+  name: Create Payment Order
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base-url}}/billing/payments/orders
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "paymentType": "STUDENT_FEE",
+    "invoiceId": "{{invoiceId}}",
+    "description": "Student fee payment",
+    "metadata": {
+      "source": "web"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
