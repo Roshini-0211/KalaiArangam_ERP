@@ -1,0 +1,30 @@
+meta {
+  name: List Fee Plans
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base-url}}/fee-plans
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+params:query {
+  page: 1
+  pageSize: 20
+  search: 
+  status: 
+  courseId: 
+  sortBy: createdAt
+  sortDir: desc
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
