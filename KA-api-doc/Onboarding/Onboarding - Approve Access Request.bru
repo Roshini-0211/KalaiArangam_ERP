@@ -1,0 +1,96 @@
+meta {
+  name: Approve Access Request
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base-url}}/onboarding/access-requests/approve
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "requestId": "e9de956d-c0c4-404d-8bd2-68c20d0e23fa",
+    "branchId": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+    "role": "BRANCH_MANAGER"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Alex Branch Manager Approved
+  
+  request: {
+    url: {{base-url}}/onboarding/access-requests/approve
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer {{accessToken}}
+    }
+  
+    body:json: {
+      {
+        "requestId": "e9de956d-c0c4-404d-8bd2-68c20d0e23fa",
+        "branchId": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+        "role": "BRANCH_MANAGER"
+      }
+      
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      content-length: 126
+      etag: W/"7e-2BPk7sJjWlTFMR+CpjZIR7IO8GA"
+      date: Thu, 09 Jul 2026 06:02:56 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 201,
+          "message": "Access request approved",
+          "data": {
+            "status": "APPROVED"
+          },
+          "timestamp": "2026-07-09T06:02:56.573Z"
+        }
+      '''
+    }
+  }
+}
