@@ -1,0 +1,27 @@
+meta {
+  name: Student Invoices
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base-url}}/invoices
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+params:query {
+  studentId: {{studentId}}
+  page: 1
+  limit: 20
+  status: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

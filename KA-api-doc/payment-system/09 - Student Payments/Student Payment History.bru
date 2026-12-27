@@ -1,0 +1,26 @@
+meta {
+  name: Student Payment History
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base-url}}/billing/payments
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+params:query {
+  studentId: {{studentId}}
+  page: 1
+  limit: 20
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
