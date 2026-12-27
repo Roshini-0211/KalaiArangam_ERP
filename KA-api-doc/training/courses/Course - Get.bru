@@ -1,0 +1,23 @@
+meta {
+  name: Course - Get
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base-url}}/training/courses/{{courseId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+vars:pre-request {
+  courseId: {{courseId}}
+}
+
+settings {
+  encodeUrl: true
+}
