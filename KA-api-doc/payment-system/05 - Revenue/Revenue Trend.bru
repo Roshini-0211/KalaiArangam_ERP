@@ -1,0 +1,28 @@
+meta {
+  name: Revenue Trend
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base-url}}/revenue/trend
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+params:query {
+  groupBy: month
+  period: 
+  fromDate: 
+  toDate: 
+  branchId: 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
