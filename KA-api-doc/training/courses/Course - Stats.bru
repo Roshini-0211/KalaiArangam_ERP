@@ -1,0 +1,19 @@
+meta {
+  name: Course - Stats
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base-url}}/training/courses/stats
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
