@@ -1,0 +1,283 @@
+meta {
+  name: List Access Requests
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{base-url}}/onboarding/access-requests
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: Access Requests From tenant and Student
+  
+  request: {
+    url: {{base-url}}/onboarding/access-requests
+    method: GET
+    mode: none
+    headers: {
+      Authorization: Bearer {{accessToken}}
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      etag: W/"6da-d/gM0bmlyNRTJ+XCYlXdKe3ywZo"
+      date: Thu, 09 Jul 2026 05:55:54 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+      transfer-encoding: chunked
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 200,
+          "message": "Access requests retrieved",
+          "data": [
+            {
+              "id": "e9de956d-c0c4-404d-8bd2-68c20d0e23fa",
+              "tenantId": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+              "branchId": null,
+              "userId": "012c67b0-e23c-46ab-ad5c-d602c475a405",
+              "role": "OWNER",
+              "status": "PENDING",
+              "notes": "I would like to join as a Branch Manager",
+              "preferredBranchId": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+              "skills": [
+                "Management",
+                "Operations"
+              ],
+              "specialization": "Branch Operations",
+              "courseId": null,
+              "reviewedBy": null,
+              "reviewedAt": null,
+              "rejectionReason": null,
+              "createdAt": "2026-07-09T05:25:32.706Z",
+              "updatedAt": "2026-07-09T05:25:32.706Z",
+              "user": {
+                "id": "012c67b0-e23c-46ab-ad5c-d602c475a405",
+                "name": "Developer",
+                "email": "alex.dev@test.com",
+                "phone": "9001002003",
+                "role": "OWNER"
+              },
+              "tenant": {
+                "id": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+                "name": "Kalai Arangam"
+              },
+              "branch": null,
+              "reviewer": null
+            },
+            {
+              "id": "adc87770-9db5-4c9d-8cd3-6058234184dc",
+              "tenantId": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+              "branchId": null,
+              "userId": "5004a0df-65bd-4f95-b244-4585331c32a1",
+              "role": "STUDENT",
+              "status": "APPROVED",
+              "notes": "I would like to participate in this event",
+              "preferredBranchId": null,
+              "skills": [
+                "training"
+              ],
+              "specialization": null,
+              "courseId": null,
+              "reviewedBy": "6b5e541d-6fde-4474-91e0-caafc9c6d36f",
+              "reviewedAt": "2026-07-08T17:22:59.529Z",
+              "rejectionReason": null,
+              "createdAt": "2026-07-08T13:12:46.775Z",
+              "updatedAt": "2026-07-08T17:22:59.532Z",
+              "user": {
+                "id": "5004a0df-65bd-4f95-b244-4585331c32a1",
+                "name": "Aadhira",
+                "email": "student1.branch1@test.com",
+                "phone": "9000000014",
+                "role": "STUDENT"
+              },
+              "tenant": {
+                "id": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+                "name": "Kalai Arangam"
+              },
+              "branch": null,
+              "reviewer": {
+                "id": "6b5e541d-6fde-4474-91e0-caafc9c6d36f",
+                "name": "Karthik",
+                "email": "staff2.branch2@test.com"
+              }
+            }
+          ],
+          "timestamp": "2026-07-09T05:55:54.473Z"
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: Branch Manager Access Approved
+  
+  request: {
+    url: {{base-url}}/onboarding/access-requests
+    method: GET
+    mode: none
+    headers: {
+      Authorization: Bearer {{accessToken}}
+    }
+  }
+  
+  response: {
+    headers: {
+      content-security-policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+      cross-origin-opener-policy: same-origin
+      cross-origin-resource-policy: same-origin
+      origin-agent-cluster: ?1
+      referrer-policy: no-referrer
+      strict-transport-security: max-age=31536000; includeSubDomains
+      x-content-type-options: nosniff
+      x-dns-prefetch-control: off
+      x-download-options: noopen
+      x-frame-options: SAMEORIGIN
+      x-permitted-cross-domain-policies: none
+      x-xss-protection: 0
+      access-control-allow-origin: http://localhost:3000
+      vary: Origin, Accept-Encoding
+      access-control-allow-credentials: true
+      content-type: application/json; charset=utf-8
+      etag: W/"7d8-iORIM9nAdLFGl66OKR+TEn8xEqM"
+      date: Thu, 09 Jul 2026 06:03:26 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+      transfer-encoding: chunked
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "httpStatusCode": 200,
+          "message": "Access requests retrieved",
+          "data": [
+            {
+              "id": "e9de956d-c0c4-404d-8bd2-68c20d0e23fa",
+              "tenantId": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+              "branchId": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+              "userId": "012c67b0-e23c-46ab-ad5c-d602c475a405",
+              "role": "OWNER",
+              "status": "APPROVED",
+              "notes": "I would like to join as a Branch Manager",
+              "preferredBranchId": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+              "skills": [
+                "Management",
+                "Operations"
+              ],
+              "specialization": "Branch Operations",
+              "courseId": null,
+              "reviewedBy": "acc061dc-8cea-4c77-b8db-a1c7792b5ed0",
+              "reviewedAt": "2026-07-09T06:02:54.079Z",
+              "rejectionReason": null,
+              "createdAt": "2026-07-09T05:25:32.706Z",
+              "updatedAt": "2026-07-09T06:02:54.083Z",
+              "user": {
+                "id": "012c67b0-e23c-46ab-ad5c-d602c475a405",
+                "name": "Developer",
+                "email": "alex.dev@test.com",
+                "phone": "9001002003",
+                "role": "BRANCH_MANAGER"
+              },
+              "tenant": {
+                "id": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+                "name": "Kalai Arangam"
+              },
+              "branch": {
+                "id": "6657e8c4-89af-4e4d-aa69-1b73c9e964f5",
+                "name": "North Coimbatore"
+              },
+              "reviewer": {
+                "id": "acc061dc-8cea-4c77-b8db-a1c7792b5ed0",
+                "name": "Karthikeyan",
+                "email": "owner@test.com"
+              }
+            },
+            {
+              "id": "adc87770-9db5-4c9d-8cd3-6058234184dc",
+              "tenantId": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+              "branchId": null,
+              "userId": "5004a0df-65bd-4f95-b244-4585331c32a1",
+              "role": "STUDENT",
+              "status": "APPROVED",
+              "notes": "I would like to participate in this event",
+              "preferredBranchId": null,
+              "skills": [
+                "training"
+              ],
+              "specialization": null,
+              "courseId": null,
+              "reviewedBy": "6b5e541d-6fde-4474-91e0-caafc9c6d36f",
+              "reviewedAt": "2026-07-08T17:22:59.529Z",
+              "rejectionReason": null,
+              "createdAt": "2026-07-08T13:12:46.775Z",
+              "updatedAt": "2026-07-08T17:22:59.532Z",
+              "user": {
+                "id": "5004a0df-65bd-4f95-b244-4585331c32a1",
+                "name": "Aadhira",
+                "email": "student1.branch1@test.com",
+                "phone": "9000000014",
+                "role": "STUDENT"
+              },
+              "tenant": {
+                "id": "5e16d865-03e2-4952-ac31-ec6d7f99a6f8",
+                "name": "Kalai Arangam"
+              },
+              "branch": null,
+              "reviewer": {
+                "id": "6b5e541d-6fde-4474-91e0-caafc9c6d36f",
+                "name": "Karthik",
+                "email": "staff2.branch2@test.com"
+              }
+            }
+          ],
+          "timestamp": "2026-07-09T06:03:26.486Z"
+        }
+      '''
+    }
+  }
+}
